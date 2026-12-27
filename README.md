@@ -1,17 +1,44 @@
-# کیبوردخونه
+## ⌨️ Keyboard Khoneh
 
-وبلاگ فارسی و ریسپانسیو درباره سوئیچ‌ها و کیبوردهای گیمینگ، ساخته‌شده با HTML، CSS و JavaScript خالص.
+A responsive Persian blog dedicated to mechanical keyboards, gaming keyboards, and keyboard switches.
 
-## ساختار
-- `index.html` محتوای صفحه
-- `style.css` ظاهر
-- `keyboard.js` نمایش تدریجی هنگام اسکرول
-- `images/` عکس‌ها (WebP)
+Built with **HTML, CSS, and Vanilla JavaScript**, this project aims to provide an informative and user-friendly experience for keyboard enthusiasts.
 
-## اجرا
-فایل `index.html` را در مرورگر باز کن.
+## ✨ Features
 
-## انتشار روی GitHub Pages
-1. فایل‌ها را در ریشه مخزن قرار بده.
-2. Settings ← Pages ← Deploy from a branch ← `main` و `/ (root)`.
-3. آدرس سایت را در کامنت داخل `<head>` جایگزین `USERNAME/REPO` کن و کامنت را بردار.
+- Fully responsive design (Desktop, Tablet, and Mobile)
+- Persian language support and RTL layout
+- Mechanical keyboard and gaming keyboard introductions
+- Different keyboard switch types
+- Scroll-based reveal animations
+- Optimized WebP images
+- Clean and user-friendly interface
+
+## 🛠️ Technologies
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+
+## 📁 Project Structure
+
+```text
+keyboard-khoneh/
+│
+├── images/
+│   └── Project images
+│
+├── index.html
+├── style.css
+├── keyboard.js
+└── README.md
+```
+
+
+## 👨‍💻 Developer
+
+**Arman Dehghani**
+
+- GitHub: [arman-dehghani-dev](https://github.com/arman-dehghani-dev)
+
+---
