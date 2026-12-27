@@ -1,0 +1,637 @@
+/* ===== ۱. رنگ‌ها و متغیرها ===== */
+:root {
+  --bg: #0d0f1a;          /* زمینه تیره */
+  --card: #161828;        /* رنگ کارت */
+  --line: #272a40;        /* رنگ خط‌ها */
+  --text: #f1f2fa;        /* متن */
+  --gray: #a3a7c4;        /* متن کم‌رنگ */
+  --accent: #ff4d8d;      /* رنگ اصلی (صورتی) */
+  --btn: #d92b69;         /* صورتی کمی تیره‌تر برای دکمه (خوانایی بهتر متن سفید) */
+  --btn-edge: #8f1c46;    /* لبه پایین دکمه، شبیه کلید کیبورد */
+  --container: 1050px;
+  /* نوار نور RGB؛ مثل نورپردازی زیر کلیدهای کیبورد گیمینگ */
+  --rgb: linear-gradient(90deg, #ff4d8d, #6a4cff, #22b8ff, #22c55e, #f5c518, #ff4d8d);
+}
+
+/* ===== ۲. تنظیمات کلی ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.9;
+  font-size: 1rem;          /* اندازه پایه ۱۶ پیکسل؛ بقیه اندازه‌ها از روی آن حساب می‌شوند */
+  overflow-x: hidden;       /* اسکرول افقی ناخواسته در موبایل نیاید */
+}
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:focus-visible,
+.button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+/* قانون طلایی ریسپانسیو: هیچ عکسی از عرض والدش بزرگ‌تر نشود */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+h1, h2, h3 {
+  text-wrap: balance;       /* شکستن زیباتر عنوان‌های چندخطی */
+}
+
+/* ===== ۳. بخش اول ===== */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;       /* در موبایل، ارتفاع واقعی بدون نوار مرورگر */
+  display: flex;
+  flex-direction: column;
+  background-image:
+    radial-gradient(circle at 85% 10%, rgba(106, 76, 255, 0.25), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(255, 77, 141, 0.18), transparent 45%);
+}
+/* نوار نور RGB بالای صفحه */
+.hero::before {
+  content: "";
+  flex: none;
+  height: 3px;
+  background: var(--rgb);
+  background-size: 200% 100%;
+  animation: rgb 8s linear infinite;
+}
+header {
+  width: 100%;
+  max-width: 1150px;          /* هم‌عرض با .hero-body تا لوگو و متن هم‌تراز باشند */
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 22px 6%;
+}
+.logo {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  font-weight: 900;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+nav a {
+  position: relative;
+  color: var(--gray);
+  font-size: 0.95rem;
+  padding: 8px 0;             /* ناحیه لمس بزرگ‌تر برای موبایل */
+  transition: color 0.2s;
+}
+nav a:hover {
+  color: var(--text);
+}
+/* خط زیر لینک موقع hover */
+nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+nav a:hover::after,
+nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* متن (راست) و عکس (چپ): چون صفحه راست‌چین است، اولی راست و دومی چپ می‌شود */
+.hero-body {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 20px 6% 24px;
+}
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hero-text h1 {
+  font-size: clamp(1.9rem, 1.2rem + 3vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.4;
+}
+.hero-text p {
+  color: var(--gray);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
+  max-width: 32em;
+  margin: 16px 0 32px;
+}
+.hero-image {
+  display: flex;
+  justify-content: center;
+  animation: float 4s ease-in-out infinite;
+}
+.hero-image img {
+  width: min(100%, 560px);
+  max-height: 58vh;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 40px rgba(255, 77, 141, 0.28));  /* نور صورتی دور خود عکس */
+}
+
+/* ===== ۴. دکمه‌ها (شبیه کلید کیبورد) ===== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.button {
+  display: inline-block;
+  padding: 13px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: var(--btn);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 5px 0 var(--btn-edge);   /* ضخامت کلید */
+  transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+}
+.button:hover {
+  background: #e8397a;
+}
+/* وقتی کلیک می‌شود، مثل کلید واقعی پایین می‌رود */
+.button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--btn-edge);
+}
+.button.outline {
+  background: transparent;
+  border-color: var(--gray);
+  box-shadow: 0 5px 0 var(--line);
+}
+.button.outline:hover {
+  border-color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+}
+.button.outline:active {
+  box-shadow: 0 1px 0 var(--line);
+}
+
+/* ===== نوشته SCROLL پایین بخش اول ===== */
+.div-scroll {
+  margin: auto;
+  padding: 8px 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray);
+  font-size: 1rem;
+}
+.div-scroll i {
+  animation: bounce 1.6s ease-in-out infinite;
+}
+.scroll {
+  color: var(--gray);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+
+/* ===== عنوان بخش‌ها (نوار صورتی کنار عنوان) ===== */
+.switch h2,
+.posts h2 {
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.8rem);
+  line-height: 1.6;
+  margin-bottom: 12px;
+  padding-inline-start: 14px;
+  border-inline-start: 4px solid var(--accent);
+}
+
+/* ===== ۵. بخش سوئیچ‌ها ===== */
+.switch {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 70px) 6% clamp(60px, 8vw, 90px);
+  scroll-margin-top: 20px;
+}
+.switch-sub {
+  color: var(--gray);
+  max-width: 44em;
+  margin-bottom: 32px;
+}
+
+/* دسکتاپ: ۴ ستون، پس ۸ کارت می‌شوند ۲ ردیف ۴تایی */
+.switch-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.switch-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.rang {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.stem {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+.stem::before,
+.stem::after {
+  content: "";
+  position: absolute;
+  background: var(--c);
+  border-radius: 3px;
+  box-shadow: 0 0 14px var(--c);
+}
+.stem::before { left: 16px; top: 0;  width: 12px; height: 44px; }
+.stem::after  { left: 0;    top: 16px; width: 44px; height: 12px; }
+
+.switch-card h3 {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.switch-card h3 span {
+  margin-right: 6px;
+  color: var(--gray);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.kind {
+  color: var(--c);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.switch-card p {
+  color: var(--gray);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-top: 4px;
+}
+
+/* ===== ۶. کارت مقاله‌ها ===== */
+.posts {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 60px) 6% clamp(60px, 8vw, 80px);
+}
+.posts h2 {
+  margin-bottom: 24px;
+}
+/* بدون media query هم ریسپانسیو است: ۳، ۲ یا ۱ ستون به‌صورت خودکار */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card h3 {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+.tag {
+  align-self: flex-start;
+  padding: 2px 12px;
+  font-size: 0.9rem;
+  color: var(--accent);
+  background: rgba(255, 77, 141, 0.12);
+  border-radius: 999px;
+}
+.card small {
+  color: var(--gray);
+  font-size: 0.9rem;
+  margin-top: auto;
+}
+
+/* hover فقط روی دستگاه‌هایی که موس دارند (در موبایل بعد از لمس گیر نمی‌کند) */
+@media (hover: hover) {
+  .switch-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--c);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--c) 25%, transparent);
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+  }
+}
+
+/* ===== ۷. مقاله‌ها (بخش about) ===== */
+/* همه‌ی مقاله‌ها در یک ستون وسط‌چین و خوانا */
+.about {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 64px) 6% clamp(60px, 8vw, 100px);
+}
+.about-text {
+  padding: 0;
+  margin-bottom: 8px;
+}
+.about-text h2 {
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.8rem);
+  line-height: 1.6;
+  margin: 56px 0 16px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);   /* خط جداکننده بین مقاله‌ها */
+  color: var(--text);
+}
+/* اولین مقاله: بدون خط و فاصله اضافه بالا */
+.about > article:first-child h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.about-text h3 {
+  text-align: left;            /* نام سوئیچ‌های انگلیسی چپ‌چین (مثل قبل) */
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  margin: 40px 0 8px;
+  color: var(--accent);
+}
+.about-text p {
+  color: var(--gray);
+  font-size: 1.05rem;
+  line-height: 2.1;
+}
+
+/* عکس‌های شناور */
+.about-image {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0;
+}
+.about-image img {
+  width: min(300px, 70%);
+  height: auto;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 14px 24px rgba(255, 77, 141, 0.25));
+}
+
+/* عکس cherry: زوم نرم موقع hover */
+.image2 {
+  width: min(400px, 100%);
+  margin: 40px auto 0;
+}
+.img-cherry {
+  width: 100%;
+  border-radius: 15px;
+  transition: transform 0.4s ease;
+}
+.img-cherry:hover {
+  transform: scale(1.08);
+}
+.onikuma{
+  transition: 1s;
+}
+.onikuma:hover{
+  transform: scale(1.1);
+}
+/* ===== ۸. فوتر ===== */
+footer {
+  position: relative;
+  padding: 48px 6% 24px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  color: var(--gray);
+  font-size: 0.95rem;
+}
+/* نوار RGB بالای فوتر */
+footer::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--rgb);
+  background-size: 200% 100%;
+  animation: rgb 8s linear infinite;
+}
+/* لوگو (راست) و ارتباط با ما (چپ) در ردیف اول، کپی‌رایت در ردیف دوم */
+footer > div {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 32px 40px;
+}
+footer > div > span {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.9rem;
+}
+.footer-logo {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-logo img {
+  width: 55px;
+  height: auto;
+}
+.footer-logo span {
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+.footer-contact {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.footer-contact h3 {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.footer-contact a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  color: var(--gray);
+  transition: color 0.2s;
+}
+.footer-contact a i {
+  width: 1.3em;
+  text-align: center;
+}
+.footer-contact a:hover {
+  color: var(--accent);
+}
+
+/* ===== ۹. نمایش تدریجی (با keyboard.js کلاس show اضافه می‌شود) ===== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js .reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== ۱۰. انیمیشن‌ها (هر کدام فقط یک بار تعریف شده) ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-15px); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(5px); }
+}
+@keyframes rgb {
+  to { background-position: 200% 0; }
+}
+
+/* ===== ۱۱. تبلت (عرض کمتر از ۹۰۰ پیکسل) ===== */
+@media (max-width: 900px) {
+  .hero-body {
+    gap: 30px;
+  }
+  .switch-cards {
+    grid-template-columns: repeat(2, 1fr);   /* ۴ ردیف ۲تایی */
+  }
+}
+
+/* ===== ۱۲. موبایل (عرض کمتر از ۷۰۰ پیکسل) ===== */
+@media (max-width: 700px) {
+  .hero-body {
+    grid-template-columns: 1fr;   /* یک ستون: اول متن، بعد عکس */
+    gap: 32px;
+    padding: 12px 6% 24px;
+  }
+  .hero-image img {
+    width: min(100%, 380px);
+    max-height: 34vh;
+  }
+  /* دکمه‌ها تمام‌عرض و زیر هم */
+  .actions {
+    width: 100%;
+  }
+  .button {
+    flex: 1 1 100%;
+  }
+  .posts {
+    padding: 40px 6% 60px;
+  }
+  .about-text h2 {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 2;
+  }
+  .about-image img {
+    width: min(240px, 65%);
+  }
+
+  /* فوتر: همه‌چیز زیر هم، کپی‌رایت آخر */
+  footer {
+    padding: 36px 6% 20px;
+  }
+  footer > div {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .footer-logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .footer-contact {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  footer > div > span {
+    grid-row: 3;
+  }
+}
+
+/* ===== ۱۳. موبایل کوچک (عرض کمتر از ۵۲۰ پیکسل) ===== */
+@media (max-width: 520px) {
+  .switch {
+    padding: 40px 6% 60px;
+  }
+  .switch-cards {
+    grid-template-columns: 1fr;
+  }
+  /* کارت دوباره افقی می‌شود (تصویر کنار متن) */
+  .switch-card {
+    flex-direction: row;
+    align-items: center;
+  }
+  .rang {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* کسانی که در سیستمشان «حرکت کم» را روشن کرده‌اند، انیمیشن نمی‌بینند */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ===== ۱۴. اضافه‌ها ===== */
+article, .switch { scroll-margin-top: 20px; }
+.scroll:hover { color: var(--text); }
+.tips { list-style-position: inside; margin: 24px 0; padding: 0; color: var(--accent); }
+.tips li { padding: 16px 20px; margin-bottom: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.tips li::marker { font-weight: 900; }
+.about-text .tips h3 { display: inline; margin: 0; text-align: start; font-size: 1.1rem; color: var(--text); }
+.about-text .tips p { margin-top: 4px; }
